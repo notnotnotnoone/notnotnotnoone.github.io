@@ -1,31 +1,58 @@
-# showcase
+<div align="center">
 
-Source for [notnotnotnoone.github.io](https://notnotnotnoone.github.io): the site for [flexrouter](https://github.com/notnotnotnoone/flexrouter).
+# flexrouter Showcase (`notnotnotnoone.github.io`)
 
-Next.js (static export), Tailwind CSS 4, framer-motion. The look copies the flexrouter dashboard; the scroll story on the home page plays every dashboard button and widget with fake data.
+**Interactive scroll-story landing page for [flexrouter](https://github.com/notnotnotnoone/flexrouter), hosted on GitHub Pages.**
 
-## Dev
+[![Live Site](https://img.shields.io/badge/live_site-notnotnotnoone.github.io-0f172a?logo=githubpages&logoColor=white)](https://notnotnotnoone.github.io/)
+![Next.js Static Export](https://img.shields.io/badge/Next.js-static_export-000000?logo=nextdotjs&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-animated-0055FF?logo=framer&logoColor=white)
+
+[Visit Live Site](https://notnotnotnoone.github.io/) · [flexrouter Repo](https://github.com/notnotnotnoone/flexrouter) · [Development](#development) · [Deployment](#deployment)
+
+<br />
+
+<img src="public/tour/overview.png" width="100%" alt="flexrouter interactive dashboard tour preview" />
+
+</div>
+
+---
+
+## About
+
+This repository contains the source for **[notnotnotnoone.github.io](https://notnotnotnoone.github.io)** — a static Next.js site built with Tailwind CSS 4 and Framer Motion. It mirrors the real `flexrouter` dashboard aesthetic and walks visitors through an interactive scroll-story with live-feeling widgets powered by demo data.
+
+---
+
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Checks
+### Verification & Checks
 
-```bash
-npm test            # unit and component tests (Vitest)
-npm run lint
-npm run build       # runs the no-dash check first, then the static export to out/
-npm run smoke       # browser walk-through; needs `npm run dev` running and `npx playwright install chromium` once
-```
+| Command | What It Runs |
+|---|---|
+| `npm test` | Unit and component tests (Vitest) |
+| `npm run lint` | ESLint checks |
+| `npm run build` | Copy-rule check + static export to `out/` |
+| `npm run smoke` | Playwright browser walk-through *(requires `npm run dev` + `npx playwright install chromium`)* |
 
-Copy rule: no em dashes or en dashes anywhere under `src/`. The build fails if one gets in.
+> [!NOTE]
+> **Copy rule:** No em dashes or en dashes are allowed anywhere under `src/`. `npm run build` enforces this automatically.
 
-## Deploy
+---
 
-Pushing to `master` deploys to GitHub Pages via [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+## Deployment
 
-## Dashboard screenshots
+Pushing to `master` automatically builds and deploys the static export to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
-`public/tour/*.png` are the flexrouter 2.3.0 dashboard at 1600x1000 in dark mode, run against the router's demo data (fake keys), not anyone's real setup. The Settings shot is scrolled past the Server box because its Data folder field shows a local path. Retake them only when the dashboard changes.
+<details>
+<summary><strong>Dashboard tour screenshots (<code>public/tour/*.png</code>)</strong></summary>
+
+Screenshots in `public/tour/` are captured from the `flexrouter` 2.3.0 dashboard at `1600×1000` in dark mode against demo data (fake keys, no personal paths). Retake them only when the dashboard UI changes.
+
+</details>
