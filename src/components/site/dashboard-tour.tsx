@@ -58,7 +58,7 @@ export function DashboardTour() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Image src={shot.src} alt={`The ${shot.label} page`} width={1600} height={1000} className="tour-img" />
+                <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${shot.src}`} alt={`The ${shot.label} page`} width={1600} height={1000} className="tour-img" />
                 <figcaption>{shot.caption}</figcaption>
               </motion.figure>
             </AnimatePresence>
