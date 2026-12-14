@@ -20,23 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-      - run: npm run build
-      # The flexrouter site lives at /flexrouter/; the site root redirects to the portfolio.
-      - run: |
-          mkdir -p site
-          mv out site/flexrouter
-          cp pages-root/index.html pages-root/404.html site/
-
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./site
+          path: ./pages-root
 
   deploy:
     needs: build
